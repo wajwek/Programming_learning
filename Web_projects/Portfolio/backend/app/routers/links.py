@@ -1,10 +1,10 @@
-"""
-Router operacji CRUD na odnośnikach z ochroną przed BOLA/IDOR (/api/links).
+"""CRUD router for links with BOLA/IDOR protection (/api/links).
 
-Cyberbezpieczeństwo:
-- BOLA / IDOR (OWASP API Security Top 1:2023): W operacji usuwania sprawdzamy, czy
-  obiekt należy do bieżącego użytkownika (link.owner_id == current_user.id).
-- Izolacja danych w zapytaniach: GET filtruje wyniki po kluczu obcym (where owner_id == current_user.id).
+Security:
+- BOLA / IDOR (OWASP API Security Top 1:2023): deletion checks whether the
+  object belongs to the current user (link.owner_id == current_user.id).
+- Query-level data isolation: GET filters results by the foreign key
+  (where owner_id == current_user.id).
 """
 from fastapi import APIRouter, Depends, HTTPException, status, Response
 from sqlalchemy import select
@@ -58,13 +58,13 @@ def delete_link(
     if link is None:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
-            detail="Nie znaleziono odnośnika"
+            detail="Link not found"
         )
 
     if link.owner_id != current_user.id:
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
-            detail="Brak uprawnień do tego zasobu (Naruszenie BOLA/IDOR)"
+            detail="You do not have permission to access this resource (BOLA/IDOR violation)"
         )
 
     db.delete(link)

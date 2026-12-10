@@ -27,7 +27,7 @@ export function initLinks() {
 
   if (!linkForm || !nameInput || !urlInput || !errorMessage
     || !statusMessage || !linksList || !linksSection || !addLinkButton) {
-    throw new Error("Nie znaleziono wszystkich elementów formularza odnośników.");
+    throw new Error("Not all link form elements were found.");
   }
 
   linkForm.noValidate = true;

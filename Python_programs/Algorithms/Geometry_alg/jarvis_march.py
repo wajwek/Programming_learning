@@ -1,16 +1,16 @@
 def cross_product(p1, p2, p3):
     """
-    Oblicza iloczyn wektorowy (wyznacznik).
-    Zwraca:
-    > 0 : skręt w lewo
-    < 0 : skręt w prawo
-    == 0: punkty są współliniowe
+    Calculate the cross product determinant.
+    Returns:
+    > 0 : left turn
+    < 0 : right turn
+    == 0: points are collinear
     """
     return (p2[0] - p1[0]) * (p3[1] - p1[1]) - (p2[1] - p1[1]) * (p3[0] - p1[0])
 
 
 def distance_sq(p1, p2):
-    """Oblicza kwadrat odległości między dwoma punktami (bez pierwiastka dla optymalizacji)."""
+    """Calculate squared distance without taking a square root."""
     return (p2[0] - p1[0]) ** 2 + (p2[1] - p1[1]) ** 2
 
 

@@ -1,21 +1,21 @@
 // js/weather.js
 /**
- * Moduł danych meteorologicznych (IMGW REST API).
+ * Weather data module (IMGW REST API).
  * 
  * Endpoint API: https://danepubliczne.imgw.pl/api/data/synop/station/{stacja}
- * Domyślna stacja: 'krakow' (lub np. 'warszawa', 'wroclaw', 'gdansk')
+ * Default station: 'krakow' (or, for example, 'warszawa', 'wroclaw', or 'gdansk')
  * 
- * Kluczowe pola w zwracanym obiekcie JSON:
- * - data.stacja              (np. "Kraków")
- * - data.temperatura         (np. "12.4")
- * - data.cisnienie           (np. "1024.2")
- * - data.predkosc_wiatru     (np. "3")
- * - data.wilgotnosc_wzgledna (np. "78.5")
+ * Key fields in the returned JSON object:
+ * - data.stacja              (e.g. "Kraków")
+ * - data.temperatura         (e.g. "12.4")
+ * - data.cisnienie           (e.g. "1024.2")
+ * - data.predkosc_wiatru     (e.g. "3")
+ * - data.wilgotnosc_wzgledna (e.g. "78.5")
  * 
- * Odpowiedzialność:
- * - Asynchroniczne pobranie danych dla wybranej stacji (fetch, async/await, weryfikacja response.ok)
- * - Obsługa stanu ładowania (loading state) oraz prezentacja błędów sieciowych w UI (bez blokującego alert())
- * - Bezpieczne wyrenderowanie danych pogodowych w dedykowanym kafelku DOM (Zero-XSS)
+ * Responsibilities:
+ * - Fetch data asynchronously for the selected station (fetch, async/await, response.ok validation).
+ * - Handle loading state and display network errors in the UI without a blocking alert().
+ * - Render weather data safely in the dedicated DOM card (Zero-XSS).
  */
 
 export async function initWeather(city = "krakow") {
@@ -25,42 +25,42 @@ export async function initWeather(city = "krakow") {
     throw new Error("Nie znaleziono kontenera pogody.");
   }
 
-  // Informujemy użytkownika, że dane są właśnie pobierane z zewnętrznego API.
+  // Tell the user that data is being fetched from an external API.
   const loadingMessage = document.createElement("p");
   loadingMessage.textContent = "Ładowanie danych pogodowych...";
   weatherBox.append(loadingMessage);
 
   try {
-    // Pobieramy dane synoptyczne dla stacji Kraków.
+    // Fetch synoptic data for the Krakow station.
     const response = await fetch(
       `https://danepubliczne.imgw.pl/api/data/synop/station/${encodeURIComponent(city)}`
     );
 
-    // Odpowiedź HTTP spoza zakresu 200-299 traktujemy jako błąd.
+    // Treat HTTP responses outside the 200-299 range as errors.
     if (!response.ok) {
-      throw new Error(`Serwer IMGW zwrócił status ${response.status}.`);
+      throw new Error(`The IMGW server returned status ${response.status}.`);
     }
 
-    const weatherData = await response.json(); // oczekiwanie na odp i przeksztalcanie jej na JSON
-    loadingMessage.remove(); // usuniecie tekstu o czekaniu na odpowiedz
+    const weatherData = await response.json(); // Parse the response as JSON.
+    loadingMessage.remove(); // Remove the loading message.
     renderWeather(weatherBox, weatherData);
   } catch (error) {
     loadingMessage.remove();
 
-    // Błąd jest prezentowany w interfejsie zamiast przez blokujące okno alert().
+    // Display the error in the interface instead of using a blocking alert().
     const errorMessage = document.createElement("p");
     errorMessage.textContent =
-      "Nie udało się pobrać danych pogodowych. Spróbuj ponownie później.";
+      "Unable to fetch weather data. Please try again later.";
     errorMessage.className = "weather-error";
     weatherBox.append(errorMessage);
 
-    console.error("Błąd pobierania danych pogodowych:", error);
+    console.error("Failed to fetch weather data:", error);
   }
 }
 
 /**
- * Renderuje dane otrzymane z API bez użycia innerHTML.
- * Dzięki textContent wartości z odpowiedzi nie są interpretowane jako HTML.
+ * Render data received from the API without using innerHTML.
+ * textContent prevents response values from being interpreted as HTML.
  */
 function renderWeather(weatherBox, weatherData) {
   const data = [
@@ -78,7 +78,7 @@ function renderWeather(weatherBox, weatherData) {
     const labelElement = document.createElement("strong");
 
     labelElement.textContent = `${label}: `;
-    detail.append(labelElement, document.createTextNode(value)); // tworzymy kanapkę do <p> dodajemy <strong> z label i dodajemy pole tekstowe
+    detail.append(labelElement, document.createTextNode(value)); // Add the label and text node to the <p> element.
     weatherDetails.append(detail);
   });
 

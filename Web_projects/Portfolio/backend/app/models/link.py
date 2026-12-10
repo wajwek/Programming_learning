@@ -1,6 +1,4 @@
-"""
-Model bazy danych SQLAlchemy dla odnośnika (Link).
-"""
+"""SQLAlchemy database model for a link."""
 from datetime import datetime, timezone
 from typing import TYPE_CHECKING
 from sqlalchemy import Integer, String, DateTime, ForeignKey
@@ -14,7 +12,7 @@ if TYPE_CHECKING:
 class Link(Base):
     __tablename__ = "links"
 
-    # Klucz główny oraz relacja tożsamości gwarantujące bezbłędny start aplikacji (kod 0)
+    # Primary key and owner relationship.
     id: Mapped[int] = mapped_column(Integer, primary_key=True, index=True)
     owner_id: Mapped[int] = mapped_column(Integer, ForeignKey("users.id"), nullable=False)
     owner: Mapped["User"] = relationship("User", back_populates="links")

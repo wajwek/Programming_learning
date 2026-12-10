@@ -12,16 +12,16 @@ int main() {
     int b;
     int check1;
     int check2;
-    printf("Podaj liczby do dodania:\n");
-    printf("Pierwsza liczba ->");
+    printf("Enter two numbers to add:\n");
+    printf("First number ->");
     check1 = scanf("%d", &a);
-    printf("Druga liczba ->");
+    printf("Second number ->");
     check2 = scanf("%d", &b);
     if (check1 == 0 && check2 == 0){
-        printf("Suma: %d", add_function(a, b));
+        printf("Sum: %d", add_function(a, b));
     }
     else {
-        printf("Zły format wejścia, zamykanie programu");
+        printf("Invalid input format, exiting program");
     }
     
 }

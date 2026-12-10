@@ -1,3 +1,1 @@
-"""
-Pakiet konfiguracji i mechanizmów bezpieczeństwa.
-"""
+"""Configuration and security package."""

@@ -1,27 +1,25 @@
-"""
-Konfiguracja aplikacji (Core Config).
+"""Application configuration.
 
-Cyberbezpieczeństwo:
-- CWE-798: Użycie twardo zakodowanych danych uwierzytelniających. W produkcji
-  klucze kryptograficzne i hasła bazodanowe ZAWSZE pobiera się ze zmiennych środowiskowych (.env / vault).
-- RFC 7518 (sekcja 3.2): Algorytm HS256 (HMAC with SHA-256) wymaga klucza o długości
-  co najmniej 256 bitów (32 bajty). Krótsze klucze są podatne na szybkie złamanie metodą brute-force.
+Security notes:
+- CWE-798: never hard-code credentials. Production secrets must come from
+  environment variables or a secret manager.
+- RFC 7518 section 3.2: HS256 requires a key of at least 256 bits (32 bytes).
 """
 import os
 
-# Mechanizm: Pobieramy zmienne środowiskowe z domyślnymi wartościami dydaktycznymi dla środowiska lokalnego
-SECRET_KEY: str = os.getenv(
-    "SECRET_KEY",
-    "wyklad-03-super-bezpieczny-klucz-jwt-min-32-znaki-1234567890"  # Klucz > 32 bajty (256 bitów)
-)
+# The application must receive the signing key from the environment.
+_secret_key = os.getenv("SECRET_KEY")
+if not _secret_key:
+    raise RuntimeError("SECRET_KEY must be set to a random value of at least 32 bytes")
+SECRET_KEY: str = _secret_key
+
 ALGORITHM: str = os.getenv("ALGORITHM", "HS256")
 ACCESS_TOKEN_EXPIRE_MINUTES: int = int(os.getenv("ACCESS_TOKEN_EXPIRE_MINUTES", "60"))
 
-# SQLite zero-configuration dla zajęć laboratoryjnych
+# SQLite keeps local development configuration simple.
 DATABASE_URL: str = os.getenv("DATABASE_URL", "sqlite:///./links.db")
 
-# Dozwolone domeny dla CORS (Cross-Origin Resource Sharing)
-# W celach dydaktycznych zezwalamy na lokalne serwery frontendu (Live Server, Vite, file://)
+# Allow local frontend development servers.
 CORS_ORIGINS: list[str] = [
     "http://localhost:8000",
     "http://127.0.0.1:8000",

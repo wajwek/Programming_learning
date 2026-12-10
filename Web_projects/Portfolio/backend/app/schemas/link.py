@@ -1,30 +1,24 @@
-"""
-Schematy walidacji Pydantic v2 dla odnośników (Link).
-"""
+"""Pydantic v2 validation schemas for links."""
 from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, HttpUrl
 
 
 class LinkCreate(BaseModel):
-    """
-    Schemat danych wejściowych tworzenia odnośnika.
-    """
+    """Input schema for creating a link."""
     title: str = Field(
         ...,
         min_length=3,
         max_length=100,
-        description="Nazwa odnośnika"
+        description="Link name"
     )
     url: HttpUrl = Field(
         ...,
-        description="Prawidłowy adres URI (wyłącznie schematy http/https)"
+        description="Valid URI using only the http or https schemes"
     )
 
 
 class LinkResponse(BaseModel):
-    """
-    Schemat danych wyjściowych odnośnika.
-    """
+    """Output schema for a link."""
     id: int
     title: str
     url: HttpUrl

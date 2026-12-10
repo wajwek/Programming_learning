@@ -29,12 +29,12 @@ int User::_count = 0;
 int main() {
     cout << "Before: " << User::getCount() << endl;
 
-    User user1("maciej", "maciej@wp.pl");
+    User user1("alex", "alex@example.com");
     cout << "Count 1: " << User::getCount() << endl;
 
     {
-        User user2("anna", "anna@wp.com");
-        User user3("piotr", "piotr@wp.com");
+        User user2("anna", "anna@example.com");
+        User user3("piotr", "piotr@example.com");
         user2.print();
         user3.print();
         cout << "Count in block: " << User::getCount() << endl;
@@ -43,7 +43,7 @@ int main() {
     cout << "After block 1: " << User::getCount() << endl;
 
     {
-        User user4("kuba", "kuba@wp.com");
+        User user4("kuba", "kuba@example.com");
         user4.print();
     }
 

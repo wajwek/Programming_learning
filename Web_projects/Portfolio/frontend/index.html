@@ -2,24 +2,24 @@
 <html lang="pl">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!--poprawne wyświetlanie na różnych urządzeniach-->
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml"> <!--favicon, link do zew. zasobu-->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Correct rendering on different devices. -->
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml"> <!-- Favicon and external asset link. -->
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="auth.css">
   <title>Maciej Wrzesiński | Portfolio</title>
 </head>
 <body>
-  <header class="site-header"> <!--nadaje klasę CSS-->
-    <nav class="navbar" aria-label="Główna nawigacja"> <!--aria-label nadaje opis dla czytników-->
+  <header class="site-header"> <!-- Assign the CSS class. -->
+    <nav class="navbar" aria-label="Główna nawigacja"> <!-- aria-label provides a screen-reader description. -->
       <div class="identity-group">
-        <a class="identity" href="#top">MW</a> <!--# prowadzi do stosownego id= , 'a' to odnośnik-->
+        <a class="identity" href="#top">MW</a> <!-- # links to the matching id; 'a' is an anchor. -->
         <button class="theme-toggle" id="theme-toggle" type="button" role="switch" aria-checked="false"
           aria-label="Przełącz motyw kolorystyczny">
           <span class="theme-toggle-thumb" aria-hidden="true"></span>
         </button>
       </div>
-      <ul class="nav-links"> <!-- nieuporządkowana lista -->
-        <li><a href="#o-mnie">O mnie</a></li> <!--pojedynczny element listy-->
+      <ul class="nav-links"> <!-- Unordered list. -->
+        <li><a href="#o-mnie">O mnie</a></li> <!-- Individual list item. -->
         <li><a href="#projekty">Projekty</a></li>
         <li><a href="#linki">Linki</a></li>
         <li><a href="#kontakt">Kontakt</a></li>
@@ -36,14 +36,14 @@
   </header>
 
   <main id="top">
-    <section class="hero"> <!-- sekcja -->
-      <p class="eyebrow">Portfolio</p> <!--'p' to akapit/tekst-->
+    <section class="hero"> <!-- Section. -->
+      <p class="eyebrow">Portfolio</p> <!-- 'p' is a paragraph element. -->
       <h1>Maciej Wrzesiński</h1>
       <p>Student cyberbezpieczeństwa na AGH</p>
     </section>
 
     <section id="o-mnie" class="about section">
-      <div> <!-- kontener blokowy -->
+      <div> <!-- Block container. -->
         <p class="eyebrow">Kilka słów o mnie</p>
         <h2>O mnie</h2>
         <p>
@@ -53,9 +53,9 @@
           Pomijając techniczny świat, lubię grać w gry FPS i RPG, chodzić na długie spacery, spędzać czas z najbliższymi, jak i bawić się z moimi ukochanymi psami.
         </p>
       </div>
-      <figure class="profile-photo"> <!-- samodzielny element treści np. zdj, wykres -->
-        <img src="assets/autor.jpg" alt="Zdjęcie profilowe Macieja Wrzesińskiego"> <!-- tekst pojawia sie gdy obraz sie nie zaladuje lub ktoś korzysta z czytnika-->
-        <figcaption>Maciej Wrzesiński</figcaption> <!-- podpis elementu-->
+      <figure class="profile-photo"> <!-- Standalone content element, such as a photo or chart. -->
+        <img src="assets/autor.jpg" alt="Zdjęcie profilowe Macieja Wrzesińskiego"> <!-- Fallback text for missing images and screen readers. -->
+        <figcaption>Maciej Wrzesiński</figcaption> <!-- Element caption. -->
       </figure>
     </section>
 
@@ -64,18 +64,18 @@
       <h2>Projekty i zainteresowania</h2>
       <div class="project-grid">
         <a class="project-card" href="https://github.com/wajwek/Hallucination_detector" target="_blank" rel="noopener noreferrer"> 
-          <!-- _blank otwiera odnośnik w nowej karcie, 
-          noopener blokuje dostęp do window.opener, 
-          a noreferrer ogranicza informacje o stronie z której nastąpiło przejście-->
-          <svg class="project-icon" viewBox="0 0 24 24" aria-hidden="true"> <!-- svg służy do tworzenia grafiki wektorowej bezpośrednio w html, viewBox ustala układ wsp, czytniki pomijają-->
-            <rect x="7" y="7" width="10" height="10" rx="1.5"/> <!-- rysyje prostokąt, zaokrąglenie narożników-->
+          <!-- _blank opens the link in a new tab,
+          noopener blocks access to window.opener,
+          and noreferrer limits information about the referring page. -->
+          <svg class="project-icon" viewBox="0 0 24 24" aria-hidden="true"> <!-- SVG creates vector graphics in HTML; viewBox defines the coordinate system and screen readers ignore it. -->
+            <rect x="7" y="7" width="10" height="10" rx="1.5"/> <!-- Draw a rounded rectangle. -->
             <path d="M10 10h4v4h-4zM4 9h3m-3 3h3m-3 3h3m10-6h3m-3 3h3m-3 3h3M9 4v3m3-3v3m3-3v3m-6 13v-3m3 3v-3m3 3v-3"/>
           </svg>
           <p class="tag">AI</p>
           <h3>Architektura RAG</h3>
           <p>Czy można wykryć halucynacje modeli AI w architekturze RAG bazując na geometrii?</p>
         </a>
-        <article class="project-card"> <!-- nie ma odnośnika jak w pozostałych dlatego article -->
+        <article class="project-card"> <!-- This card has no link, so it uses an article. -->
           <svg class="project-icon" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M3 10h2m-2 3h3"/>
             <path d="M6 8h9l4 3v5H6z"/>
@@ -101,7 +101,7 @@
       <section id="linki" class="section hidden">
         <p class="eyebrow">Warto zobaczyć</p>
         <h2>Linki</h2>
-        <aside class="links-panel" aria-label="Przydatne odnośniki"> <!-- treść poboczna -->
+        <aside class="links-panel" aria-label="Przydatne odnośniki"> <!-- Supplementary content. -->
           <a href="https://attack.mitre.org/" target="_blank" rel="noopener noreferrer">Cyber Kill Chain</a>
           <a href="https://github.com/wajwek" target="_blank" rel="noopener noreferrer">GitHub</a>
           <a href="https://www.linkedin.com/in/maciej-wrzesi%C5%84ski-37b41639b/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
@@ -130,8 +130,8 @@
     <section id="kontakt" class="section contact">
       <p class="eyebrow">Napisz do mnie</p>
       <h2>Kontakt</h2>
-      <form action="#" method="post"> <!-- tworzy formularz, action określa adres na który ma być wysłany, post - sposób przesłania -->
-        <label for="name">Imię i nazwisko</label> <!-- tworzy etykietę w formularzu, kliknięcie ustawi focus w dobrym miejscu, for = name daje powiązanie do id=name-->
+      <form action="#" method="post"> <!-- Create a form; action sets the destination and post sets the submission method. -->
+        <label for="name">Imię i nazwisko</label> <!-- Connect the label to the input and move focus on click. -->
         <input id="name" name="name" type="text" placeholder="Jan Kowalski" required>
 
         <label for="email">Adres e-mail</label>
@@ -139,14 +139,14 @@
 
         <label for="message">Wiadomość</label>
         <textarea id="message" name="message" rows="5" minlength="10" placeholder="Napisz wiadomość (minimum 10 znaków)" required></textarea>
-        <!-- text area tworzy wieloliniowe pole tekstowe -->
-        <button type="submit">Wyślij wiadomość</button> <!-- type=submit oznacza ze przycisk przesyła formularz-->
+        <!-- A textarea creates a multiline text field. -->
+        <button type="submit">Wyślij wiadomość</button> <!-- type=submit submits the form. -->
       </form>
     </section>
   </main>
   
-  <footer class="footer"> <!-- stopka -->
-    <p>&copy; 2026 Maciej Wrzesiński</p> <!-- symbol praw autorskich-->
+  <footer class="footer"> <!-- Footer. -->
+    <p>&copy; 2026 Maciej Wrzesiński</p> <!-- Copyright symbol. -->
   </footer>
   <script type="module" src="js/main.js"></script>
 </body>

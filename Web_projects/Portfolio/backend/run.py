@@ -1,10 +1,9 @@
-"""
-Skrypt uruchomieniowy serwera REST API (FastAPI + Uvicorn).
+"""Start the REST API server with FastAPI and Uvicorn.
 
-Uruchomienie w terminalu:
+Run in a terminal:
     python run.py
 
-Dostęp do interaktywnej dokumentacji OpenAPI/Swagger UI:
+Interactive OpenAPI/Swagger UI documentation:
     http://127.0.0.1:8000/docs
 """
 import uvicorn

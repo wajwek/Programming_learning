@@ -1,5 +1,6 @@
 import heapq
 
+
 graph_edges = [
     (0, 1, 5),
     (0, 2, 8),
@@ -9,141 +10,126 @@ graph_edges = [
 ]
 
 
-def neighbour_list(arr):
-    tmp = {}
-    
-    # Krok 1: Znajdź wszystkie wierzchołki (początkowe i docelowe)
-    wszystkie_wierzcholki = set()
-    for tup in arr:
-        wszystkie_wierzcholki.add(tup[0])
-        wszystkie_wierzcholki.add(tup[1])
-    
-    # Krok 2: Zainicjuj listę sąsiedztwa dla każdego wierzchołka
-    for v in wszystkie_wierzcholki:
-        tmp[v] = []
-    
-    # Krok 3: Dodaj krawędzie
-    for tup in arr:
-        # Uwaga: Ten kod zakłada, że graf jest SKIEROWANY. 
-        # (Jeśli nieskierowany, musisz dodać drugą linijkę dla kierunku powrotnego)
-        tmp[tup[0]].append([tup[1], tup[2]])
-    
-    return tmp
+def build_adjacency_list(edge_list):
+    graph = {}
+    for source, target, weight in edge_list:
+        graph.setdefault(source, []).append([target, weight])
+        graph.setdefault(target, [])
+    return graph
 
 
-n_list = neighbour_list(graph_edges)
+graph = build_adjacency_list(graph_edges)
 
-# Wyświetlenie pełnej listy sąsiedztwa
-print("Pełna lista sąsiedztwa (zawiera wszystkie wierzchołki):")
-for wierzcholek in sorted(n_list.keys()):
-    print(f"  {wierzcholek}: {n_list[wierzcholek]}")
+print("Full adjacency list:")
+for vertex in sorted(graph):
+    print(f"  {vertex}: {graph[vertex]}")
 print()
 
-def dijkstra(arr, start):
-    dist = {}
-    for apex in arr:
-        dist[apex] = float('inf')
-    dist[start] = 0
-    parent = {start: None}
-    kopiec = [(0, start)]
-    while kopiec:
-        w, u = heapq.heappop(kopiec)
-        if w > dist[u]:
+
+def dijkstra(graph, start):
+    distances = {vertex: float('inf') for vertex in graph}
+    distances[start] = 0
+    parents = {start: None}
+    heap = [(0, start)]
+
+    while heap:
+        current_distance, vertex = heapq.heappop(heap)
+        if current_distance > distances[vertex]:
             continue
-        for v, d in arr.get(u, []):
-            new_d = dist[u] + d
-            if new_d < dist[v]:
-                dist[v] = new_d
-                heapq.heappush(kopiec, (dist[v], v))
-                parent[v] = u
-    paths ={}
-    for cur in arr:
-        if dist[cur] != float('inf'):
-            apex = cur
-            paths[cur] = [apex]
-            apex = parent[apex]
-            while apex is not None:
-                paths[cur].append(apex)
-                apex = parent[apex]
-            paths[cur] = paths[cur][::-1]
-    print(paths)
 
-dystanse = dijkstra(n_list, 0)
-print(dystanse)
+        for neighbor, weight in graph.get(vertex, []):
+            new_distance = distances[vertex] + weight
+            if new_distance < distances[neighbor]:
+                distances[neighbor] = new_distance
+                heapq.heappush(heap, (new_distance, neighbor))
+                parents[neighbor] = vertex
 
-def lista_s(arr):
-    lista = {}
-    for u, v, w in arr:
-        print(u, v, w)
-        if u not in lista:
-            lista[u] = [tuple([v, w])]
-        else:
-            lista[u].append(tuple([v, w]))
-        if v not in lista:
-            lista[v] = []
-    return lista
+    paths = {}
+    for vertex, distance in distances.items():
+        if distance == float('inf'):
+            continue
+        path = [vertex]
+        current = parents.get(vertex)
+        while current is not None:
+            path.append(current)
+            current = parents[current]
+        paths[vertex] = path[::-1]
 
-x = lista_s(graph_edges)
-print(x)
+    return distances, paths
 
-def dijikstra_v2(arr, start, end):
-    dist = {}
-    odwiedzone = set()
 
-    for apex in arr:
-        dist[apex] = float('inf')
-    dist[start] = 0
+distances, paths = dijkstra(graph, 0)
+print("Distances:", distances)
+print("Paths:", paths)
+
+
+def build_weighted_list(edge_list):
+    graph = {}
+    for source, target, weight in edge_list:
+        print(source, target, weight)
+        graph.setdefault(source, []).append((target, weight))
+        graph.setdefault(target, [])
+    return graph
+
+
+weighted_graph = build_weighted_list(graph_edges)
+print(weighted_graph)
+
+
+def dijkstra_without_heap(graph, start, end):
+    distances = {vertex: float('inf') for vertex in graph}
+    visited = set()
+    distances[start] = 0
 
     while True:
-        u = None
-        najmniejszy_dystans = float('inf')
+        current_vertex = None
+        smallest_distance = float('inf')
 
-        for wezel, dystans in dist.items():
-            if wezel not in odwiedzone and dystans < najmniejszy_dystans:
-                najmniejszy_dystans = dystans
-                u = wezel
+        for vertex, distance in distances.items():
+            if vertex not in visited and distance < smallest_distance:
+                smallest_distance = distance
+                current_vertex = vertex
 
-        if u is None:
+        if current_vertex is None:
             break
+        if current_vertex == end:
+            return distances[current_vertex]
 
-        if u == end:
-            return dist[u]
+        visited.add(current_vertex)
+        for neighbor, weight in graph.get(current_vertex, []):
+            new_distance = distances[current_vertex] + weight
+            if new_distance < distances[neighbor]:
+                distances[neighbor] = new_distance
 
-        odwiedzone.add(u)
-
-        for v, waga in arr.get(u, []):
-            nowy_dystans = dist[u] + waga
-            if nowy_dystans < dist[v]:
-                dist[v] = nowy_dystans
     return float('inf')
 
-print(dijikstra_v2(x, 0, 3))
 
-def dijikstra_v3(arr, start):
-    dist = {}
-    for apex in arr:
-        dist[apex] = float('inf')
-    dist[start] = 0
+print(dijkstra_without_heap(weighted_graph, 0, 3))
+
+
+def dijkstra_without_heap_full(graph, start):
+    distances = {vertex: float('inf') for vertex in graph}
+    distances[start] = 0
     visited = set()
+
     while True:
-        u = None
-        minimalna_w = float('inf')
-        for v, d in dist.items():
-            if v not in visited and d < minimalna_w:
-                minimalna_w = d
-                u = v
-        if u is None:
+        current_vertex = None
+        smallest_distance = float('inf')
+        for vertex, distance in distances.items():
+            if vertex not in visited and distance < smallest_distance:
+                smallest_distance = distance
+                current_vertex = vertex
+
+        if current_vertex is None:
             break
-        visited.add(u)
-        for v, w in arr.get(u, []):
-            new_d = dist[u] + w
-            if new_d < dist[v]:
-                dist[v] = new_d
-    return dist
 
-print(dijikstra_v3(x, 0))
+        visited.add(current_vertex)
+        for neighbor, weight in graph.get(current_vertex, []):
+            new_distance = distances[current_vertex] + weight
+            if new_distance < distances[neighbor]:
+                distances[neighbor] = new_distance
 
-
+    return distances
 
 
-
+print(dijkstra_without_heap_full(weighted_graph, 0))

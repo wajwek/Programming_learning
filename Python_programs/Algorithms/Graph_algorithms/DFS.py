@@ -1,6 +1,4 @@
-from operator import truediv
-
-krawedzie = [
+edges = [
     ('A', 'B'),
     ('A', 'C'),
     ('B', 'D'),
@@ -13,127 +11,102 @@ krawedzie = [
     ('G', 'H')
 ]
 
-def macierz_sasiedztwa(arr):
-    # 1. Zbieramy unikalne wierzchołki
-    apex = set()
-    for u, v in arr:
-        apex.add(u)
-        apex.add(v)
 
-    # 2. Tworzymy POSORTOWANĄ listę wierzchołków.
-    # Dzięki temu mamy pewność, że A=0, B=1, C=2 itd.
-    posortowane_wierzcholki = sorted(apex) # Tworzy tablicę
+def adjacency_matrix(edge_list):
+    # 1. Collect unique vertices.
+    vertices = set()
+    for source, target in edge_list:
+        vertices.add(source)
+        vertices.add(target)
 
-    # 3. Tworzymy mapę (węzeł -> indeks) za pomocą enumerate
-    mapa = {wezel: indeks for indeks, wezel in enumerate(posortowane_wierzcholki)}
+    # 2. Sort the vertices so A=0, B=1, C=2, and so on.
+    sorted_vertices = sorted(vertices)
+    vertex_to_index = {
+        vertex: index for index, vertex in enumerate(sorted_vertices)
+    }
 
-    # 4. Inicjalizujemy pustą macierz N x N wypełnioną zerami
-    n = len(posortowane_wierzcholki)
-    matrix = [[0] * n for _ in range(n)]
+    # 3. Initialize an empty N x N matrix filled with zeroes.
+    size = len(sorted_vertices)
+    matrix = [[0] * size for _ in range(size)]
 
-    # 5. Zaznaczamy krawędzie w macierzy (uwzględnia skierowanie u -> v)
-    for u, v in arr:
-        indeks_u = mapa[u]
-        indeks_v = mapa[v]
-        matrix[indeks_u][indeks_v] = 1  # Wstawiamy 1 tylko dla istniejących połączeń
+    # 4. Mark directed edges in the matrix.
+    for source, target in edge_list:
+        source_index = vertex_to_index[source]
+        target_index = vertex_to_index[target]
+        matrix[source_index][target_index] = 1
 
-    return mapa, matrix
+    return vertex_to_index, matrix
 
 
-# Uruchomienie i ładne wypisanie wyników
-mapa_wierzcholkow, test_macierz = macierz_sasiedztwa(krawedzie)
+vertex_indices, test_matrix = adjacency_matrix(edges)
 
-print("--- Przypisanie indeksów ---")
-for w, idx in mapa_wierzcholkow.items():
-    print(f"Węzeł {w} ->  {idx}")
+print("--- Vertex indices ---")
+for vertex, index in vertex_indices.items():
+    print(f"Vertex {vertex} -> {index}")
 
-print("\n--- Macierz sąsiedztwa ---")
-for wiersz in test_macierz:
-    print(wiersz)
+print("\n--- Adjacency matrix ---")
+for row in test_matrix:
+    print(row)
 
-def lista_sasiedztwa(arr):
-    apex = {}
-    for u, v in arr:
-        if u not in apex:
-            apex[u] = [v]
-        else:
-            apex[u].append(v)
-        if v not in apex:
-            apex[v] = [] # Dodanie wierzchołków bez wychodzących krawędzi
-    tab = dict(sorted(apex.items()))
-    return tab
+
+def adjacency_list(edge_list):
+    graph = {}
+    for source, target in edge_list:
+        graph.setdefault(source, []).append(target)
+        graph.setdefault(target, [])
+    return dict(sorted(graph.items()))
+
+
 print()
-
-lista_s = lista_sasiedztwa(krawedzie)
-print(lista_s)
-
+adjacency = adjacency_list(edges)
+print(adjacency)
 print("=================== DFS =====================")
 
-def dfs(arr, start, visited=None, path=None):
+
+def dfs(graph, start, visited=None):
     if visited is None:
         visited = set()
 
     visited.add(start)
-
-    for neighbour in arr[start]:
-        if neighbour not in visited:
-            dfs(arr, neighbour, visited)
+    for neighbor in graph[start]:
+        if neighbor not in visited:
+            dfs(graph, neighbor, visited)
     return visited
 
-def czy_ma_cykl(arr, start, visited=None, path=None):
+
+def contains_cycle(graph, start, visited=None, current_path=None):
     if visited is None:
         visited = set()
-    if path is None:
-        path = set()  # Pamięta tylko aktualnie rozpatrywaną ścieżkę
+    if current_path is None:
+        current_path = set()
 
-    # Dodajemy węzeł do odwiedzonych oraz do aktualnej ścieżki
     visited.add(start)
-    path.add(start)
+    current_path.add(start)
 
-    # Przeszukujemy sąsiadów
-    for neighbour in arr.get(start, []):
-        # 1. ZNALEZIONO CYKL!
-        # Jeśli sąsiad jest już w naszej aktualnej ścieżce, zrobiliśmy kółko.
-        if neighbour in path:
+    for neighbor in graph.get(start, []):
+        if neighbor in current_path:
+            return True
+        if neighbor not in visited and contains_cycle(graph, neighbor, visited, current_path):
             return True
 
-        # 2. Idziemy dalej w głąb
-        if neighbour not in visited:
-            # Jeśli wywołanie rekurencyjne znalazło cykl niżej, przekazujemy to wyżej
-            if czy_ma_cykl(arr, neighbour, visited, path):
-                return True
-
-    # 3. BACKTRACKING (Nawrót)
-    # Kończymy badać ten węzeł, więc usuwamy go z aktualnej ścieżki,
-    # ale ZOSTAWIAMY w 'visited', by nie wchodzić tu ponownie z innych gałęzi.
-    path.remove(start)
-
+    current_path.remove(start)
     return False
 
-def sprawdz_cykle_w_grafie(arr):
+
+def has_cycle(graph):
     visited = set()
-
-    # Sprawdzamy każdy węzeł w grafie (na wypadek grafów niespójnych)
-    for wezel in arr:
-        if wezel not in visited:
-            # Jeśli funkcja wykryje, przerywamy
-            if czy_ma_cykl(arr, wezel, visited):
-                return True
-
-    return False
-
-
-def czy_spojny(arr):
-    for apex in arr:
-        # Twój dfs zwraca zbiór, więc od razu przypisujemy go do zmiennej
-        odwiedzone = dfs(arr, apex)
-
-        # Sprawdzamy, czy ten zbiór pokrywa cały graf
-        if len(odwiedzone) == len(arr):
+    for vertex in graph:
+        if vertex not in visited and contains_cycle(graph, vertex, visited):
             return True
-
     return False
 
-print(czy_spojny(lista_s))
+
+def is_connected(graph):
+    for vertex in graph:
+        visited = dfs(graph, vertex)
+        if len(visited) == len(graph):
+            return True
+    return False
 
 
+print(is_connected(adjacency))

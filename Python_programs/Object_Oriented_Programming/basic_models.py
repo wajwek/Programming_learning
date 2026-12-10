@@ -10,13 +10,13 @@ class Counter():
     def reset(self):
         self.value = 0
 
-licznik = Counter(5)
-print(licznik)
-licznik.inc(10)
-licznik.dec(5)
-print(licznik)
-licznik.reset()
-print(licznik)
+counter = Counter(5)
+print(counter)
+counter.inc(10)
+counter.dec(5)
+print(counter)
+counter.reset()
+print(counter)
     
 
 

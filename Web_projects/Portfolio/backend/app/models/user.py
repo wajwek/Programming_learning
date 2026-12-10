@@ -1,9 +1,8 @@
-"""
-Model bazy danych reprezentujący użytkownika (User).
+"""SQLAlchemy database model representing a user.
 
-Cyberbezpieczeństwo:
-- Przechowujemy wyłącznie hashed_password (skrót bcrypt), NIGDY hasło w formie jawnej.
-- Unikalny indeks na username zapobiega duplikatom tożsamości.
+Security:
+- Store only `hashed_password`, never the plaintext password.
+- A unique index on `username` prevents duplicate identities.
 """
 from typing import TYPE_CHECKING
 from sqlalchemy import Integer, String
@@ -21,7 +20,7 @@ class User(Base):
     username: Mapped[str] = mapped_column(String(50), unique=True, index=True, nullable=False)
     hashed_password: Mapped[str] = mapped_column(String(255), nullable=False)
 
-    # Relacja 1-do-wielu: użytkownik posiada listę prywatnych odnośników
+    # One-to-many relationship: each user owns a list of private links.
     links: Mapped[list["Link"]] = relationship(
         "Link",
         back_populates="owner",

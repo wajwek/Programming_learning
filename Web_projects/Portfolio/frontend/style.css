@@ -9,24 +9,24 @@
   --hover-beige: #C49A45;
   --surface-text: #E8DCC4;
   --link-color: #2A6B5C;
-  --space: 1rem; /* rem oznacza rozmiar podstawowej czcionki najczęściej 16px */
+  --space: 1rem; /* rem is usually the base font size, often 16px. */
 }
 
 * { /* wszystkie elementy */
-  box-sizing: border-box; /* kontroluje szerokość włącznie z paddingiem i obramowaniem */
+  box-sizing: border-box; /* Include padding and borders in the element width. */
 }
 
-html { /* działanie strony */
-  scroll-behavior: smooth; /* płynne przejścia a nie przeskakiwanie */
-  scroll-padding-top: 5rem; /* odstęp od góry */
+html { /* Page behavior. */
+  scroll-behavior: smooth; /* Use smooth scrolling instead of jumps. */
+  scroll-padding-top: 5rem; /* Leave space at the top. */
 }
 
-body { /* stylowanie całej witryny */
-  margin: 0; /* usuwa domyślny margines przeglądarki */
-  color: var(--text); /* kolor tekstru */
+body { /* Main site styles. */
+  margin: 0; /* Remove the browser's default margin. */
+  color: var(--text); /* Text color. */
   background-color: var(--light-beige);
-  font-family: Arial, sans-serif; /* jak nie pierwsze to drugie */
-  line-height: 1.6; /* ustawia linię tekstu na 1.6 wysokości czcionki */
+  font-family: Arial, sans-serif; /* Use the fallback when Arial is unavailable. */
+  line-height: 1.6; /* Set line height to 1.6 times the font size. */
 }
 
 body.dark {
@@ -44,28 +44,28 @@ body.dark {
   --project-hover:#291509;
 }
 
-.site-header { /* odwołanie do klasy */
-  position: fixed; /* przykleja nagłówek do konkretnej części ekranu, zostaje nawet po przewinięciu */
-  z-index: 2; /* ustala priorytet wyświetlania, im wyższy tym ważniejszy */
-  top: 0; /* przykleja nagłówek do samej góry */
-  width: 100%; /* zajmuje całą szerokość okna */
+.site-header { /* Header class. */
+  position: fixed; /* Keep the header visible while scrolling. */
+  z-index: 2; /* Set the stacking order. */
+  top: 0; /* Place the header at the top. */
+  width: 100%; /* Use the full viewport width. */
   background: var(--navbar-bg, var(--dark));
 }
 
 .navbar {
-  display: flex; /* włącza układ Flexbox, dzięki temu można operować w obrębie jednego wiersza*/
-  align-items: center; /* wyrównuje elementy w pionie względem środka*/
-  justify-content: space-between; /* rozsuwa elementy maksymalnie na boki */
+  display: flex; /* Enable the Flexbox layout. */
+  align-items: center; /* Center items vertically. */
+  justify-content: space-between; /* Push items to opposite sides. */
   max-width: 1100px;
   min-height: 4rem;
-  margin: 0 auto; /* usuwa margines dolny i górny, automatycznie usuwa marginesy po lewej i prawej stronie */
+  margin: 0 auto; /* Remove vertical margins and center horizontally. */
   padding: 0 var(--space);
 }
 
 .identity,
-.nav-links a { /* wybiera każdy element 'a' znajdujący się w klasie identity i nav-links */
+.nav-links a { /* Select links inside the navigation list. */
   color: var(--surface-text);
-  text-decoration: none; /* us  uwa domyślne podkreślanie linków */
+  text-decoration: none; /* Remove the default link underline. */
 }
 
 .identity-group {
@@ -104,25 +104,25 @@ body.dark {
 }
 
 .nav-links {
-  display: flex; /* układa elementy w jednym wierszu */
-  gap: 0.5rem; /* dodaje odstęp */
+  display: flex; /* Arrange items in one row. */
+  gap: 0.5rem; /* Add spacing between items. */
   margin: 0;
   padding: 0;
   list-style: none; /* usuwa kropki przed elementami */
 }
 
 .nav-links a {
-  display: block; /* link zachowuje się jak element blokowy */
+  display: block; /* Make the link behave as a block element. */
   padding: 0.5rem;
 }
 
 .nav-links a:hover, /* najechanie kursorem */
-.nav-links a:focus-visible, /* zaznaczenie klawiaturą */
-.identity:focus-visible, /* logo kiedy jest najechane klawiaturą */
-.theme-toggle:focus-visible { /* przełącznik kiedy jest zaznaczony klawiaturą */
+.nav-links a:focus-visible, /* Keyboard focus. */
+.identity:focus-visible, /* Keyboard focus on the logo. */
+.theme-toggle:focus-visible { /* Keyboard focus on the theme switch. */
   color: var(--dark);
   background: var(--light-beige);
-  outline: 2px solid var(--light-beige); /* dodaje obrys linią ciągłą */
+  outline: 2px solid var(--light-beige); /* Add a solid outline. */
 }
 
 body.dark .nav-links a:hover,
@@ -142,29 +142,29 @@ body.dark .nav-links a {
 }
 
 main {
-  width: min(100% - 2rem, 1100px); /* szerokość będzie mniejszą z dwóch wartości, zostawi margines na małych ekranach */
+  width: min(100% - 2rem, 1100px); /* Keep a margin on small screens. */
   margin: 0 auto;
 }
 
 .hero {
   display: flex;
-  min-height: 45vh; /* procent wysokości okna przeglądarki */
-  flex-direction: column; /* elementy wewnątrz są ukłądane pionowo */
-  justify-content: center; /* wyśrodkowuje w pionie */
+  min-height: 45vh; /* Use a percentage of the viewport height. */
+  flex-direction: column; /* Arrange children vertically. */
+  justify-content: center; /* Center children vertically. */
 }
 
 .hero h1 {
   max-width: 700px;
   margin: 0;
-  font-size: clamp(2.5rem, 8vw, 5rem); /* responsywny rozmiar czcionki clamp(minimum, wartość preferowana, maksimum)*/
-  line-height: 1.1; /* vw - oznacza procent szerokości okna */
+  font-size: clamp(2.5rem, 8vw, 5rem); /* Responsive font size: minimum, preferred, maximum. */
+  line-height: 1.1; /* vw represents a percentage of the viewport width. */
 }
 
 .eyebrow,
 .tag {
   color: var(--accent-color);
   font-weight: bold;
-  text-transform: uppercase; /* wyświetla wielkimi literami */
+  text-transform: uppercase; /* Display text in uppercase. */
 }
 
 .section {
@@ -177,10 +177,10 @@ h2 {
 }
 
 .about {
-  display: grid; /* grid służy do tworzenai układów w wierszach i kolumnach */
-  grid-template-columns: 1fr 1fr; /* tworzy 2 kolumny o tej samej szerokości */
+  display: grid; /* Use a row-and-column layout. */
+  grid-template-columns: 1fr 1fr; /* Create two equal-width columns. */
   gap: 3rem;
-  align-items: center; /* wyrównuje zawartość do środka kolumny*/
+  align-items: center; /* Center content within the columns. */
   border-top: 1px solid var(--border);
 }
 
@@ -203,17 +203,17 @@ h2 {
 
 .project-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr); /* tworzy 3 równe kolumny */
+  grid-template-columns: repeat(3, 1fr); /* Create three equal-width columns. */
   gap: var(--space);
 }
 
-#projekty { /* odwołanie do id=projekty */
+#projekty { /* Projects section. */
   border-top: 1px solid var(--border);
 }
 
 .project-card,
 .links-panel,
-.widgets > div { /* bezpośrednie dziecko, czt. div a już nie h2 po h2 jest dzieckiem div */
+.widgets > div { /* Direct child containers. */
   padding: 1.5rem;
   border: 1px solid var(--border);
   background: var(--card-bg);
@@ -221,13 +221,13 @@ h2 {
 
 .project-card {
   display: block;
-  color: inherit; /* dziedziczy kolor po elemencie nadrzędnym */
+  color: inherit; /* Inherit the color from the parent element. */
   text-decoration: none;
-  transition: transform 0.2s; /* transformacja trwa 0.2s - zapenia płynność */
+  transition: transform 0.2s; /* Smooth the transform over 0.2 seconds. */
 }
 
 .project-card:hover { 
-  transform: translateY(-5px); /* przesuwa kartę o 5px do góry*/
+  transform: translateY(-5px); /* Move the card up by 5px. */
   background: var(--project-hover, var(--hover-beige));
 }
 
@@ -238,11 +238,11 @@ h2 {
 .project-icon {
   width: 2.5rem;
   height: 2.5rem;
-  fill: none; /* wyłącza wypełnienie */
+  fill: none; /* Disable the fill. */
   stroke: var(--accent-color); /* ustawia kolor linii */
-  stroke-linecap: round; /* zaokrągla na końcach */
-  stroke-linejoin: round; /* zaokrągla łączenia */
-  stroke-width: 1.5; /* grubość linii*/
+  stroke-linecap: round; /* Round line ends. */
+  stroke-linejoin: round; /* Round line joins. */
+  stroke-width: 1.5; /* Set line thickness. */
 }
 
 .tag {
@@ -252,7 +252,7 @@ h2 {
 
 .tools-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr; /* kolejność zgodna z html, czytaj pierwszy lement w pierwszej kolumnie itd. */
+  grid-template-columns: 1fr 1fr; /* Place the first HTML element in the first column. */
   gap: 3rem;
   margin-top: 3rem;
   margin-bottom: 3rem;
@@ -268,7 +268,7 @@ h2 {
 
 .links-panel {
   display: flex;
-  flex-direction: column; /* układa linki pionowo */
+  flex-direction: column; /* Arrange links vertically. */
   gap: 0.75rem;
 }
 
@@ -384,7 +384,7 @@ textarea:focus {
 }
 
 button {
-  width: max-content; /* szerokość dopasowywuje się do rozmiaru tekstu*/
+  width: max-content; /* Match the width to the text size. */
   margin-top: 0.75rem;
   padding: 0.75rem 1.5rem;
   border: 0;
@@ -419,17 +419,17 @@ body.dark button:not(.theme-toggle):not(.btn-close):not(.btn-link):focus-visible
   text-align: center;
 }
 
-@media (max-width: 700px) { /* wersja mobilna, wykona się gdy szerokość ekranu jest nie większa niż 700px */
+@media (max-width: 700px) { /* Mobile layout for screens up to 700px wide. */
   .navbar {
-    align-items: flex-start; /* wyrównuje elementy do prawej strony */
-    flex-direction: column; /* układa logo i menu pionowo */
+    align-items: flex-start; /* Align items to the start. */
+    flex-direction: column; /* Arrange the logo and menu vertically. */
     padding-top: 0.75rem;
     padding-bottom: 0.75rem;
   }
 
   .nav-links {
     width: 100%;
-    flex-wrap: wrap; /* jeśli linki nie miszczą się w jednym wierszu mogą przejść do następnego */
+    flex-wrap: wrap; /* Move links to the next row when needed. */
   }
 
   .nav-links a {
@@ -442,7 +442,7 @@ body.dark button:not(.theme-toggle):not(.btn-close):not(.btn-link):focus-visible
 
   .about,
   .tools-grid {
-    grid-template-columns: 1fr; /* zmiana układu z dwóch kolumn na jedną */
+    grid-template-columns: 1fr; /* Change the layout from two columns to one. */
     gap: 1rem;
   }
 

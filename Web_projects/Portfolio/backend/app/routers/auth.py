@@ -1,11 +1,10 @@
-"""
-Router uwierzytelniania (/api/auth).
+"""Authentication router (/api/auth).
 
-Cyberbezpieczeństwo:
-- Rejestracja: bezpieczne haszowanie haseł funkcją bcrypt z unikalną solą (salt).
-- Logowanie: unikanie precyzowania przyczyny błędu (zwracamy generyczny komunikat:
-  "Niepoprawny login lub hasło"), co zapobiega wyliczaniu użytkowników (User Enumeration - CWE-204).
-- JWT: generowanie podpisanego kryptograficznie biletu wstępu o ograniczonym czasie ważności.
+Security:
+- Registration hashes passwords with bcrypt and a unique salt.
+- Login avoids revealing the exact failure reason by returning a generic message,
+  which helps prevent user enumeration (CWE-204).
+- JWT creates a cryptographically signed token with a limited lifetime.
 """
 from fastapi import APIRouter, Depends, HTTPException, status, Response
 from fastapi.security import OAuth2PasswordRequestForm
@@ -26,24 +25,23 @@ router = APIRouter(prefix="/api/auth", tags=["Auth"])
     "/register",
     response_model=UserResponse,
     status_code=status.HTTP_201_CREATED,
-    summary="Rejestracja nowego użytkownika"
+    summary="Register a new user"
 )
 def register(user_data: UserCreate, db: Session = Depends(get_db)) -> User:
-    """
-    Kody HTTP:
-    - 201 Created: konto pomyślnie utworzone.
-    - 400 Bad Request: nazwa użytkownika jest już zajęta.
-    - 422 Unprocessable Entity: błąd walidacji danych (np. za krótkie hasło < 8 znaków).
+    """HTTP responses:
+    - 201 Created: account created successfully.
+    - 400 Bad Request: username is already taken.
+    - 422 Unprocessable Entity: validation error, such as a password shorter than 8 characters.
     """
     stmt = select(User).where(User.username == user_data.username)
     existing_user = db.scalars(stmt).first()
     if existing_user:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
-            detail="Użytkownik o podanej nazwie już istnieje."
+            detail="A user with this username already exists."
         )
 
-    # Bezpieczne haszowanie hasła przed zapisem do bazy danych
+    # Hash the password before storing it in the database.
     hashed_pwd = hash_password(user_data.password)
 
     new_user = User(
@@ -60,46 +58,44 @@ def register(user_data: UserCreate, db: Session = Depends(get_db)) -> User:
     "/login",
     response_model=Token,
     status_code=status.HTTP_200_OK,
-    summary="Logowanie i generowanie tokenu JWT (oraz ciasteczka HttpOnly)"
+    summary="Log in and generate a JWT and HttpOnly cookie"
 )
 def login(
     response: Response,
     form_data: OAuth2PasswordRequestForm = Depends(),
     db: Session = Depends(get_db)
 ) -> Token:
-    """
-    Obsługuje standardowy formularz OAuth2PasswordRequestForm (pola username i password).
-    Kody HTTP:
-    - 200 OK: poprawna autoryzacja, zwraca access_token JWT oraz ustawia ciasteczko HttpOnly.
-    - 401 Unauthorized: błędne poświadczenia (login lub hasło).
+    """Handle the standard OAuth2PasswordRequestForm with username and password fields.
+
+    HTTP responses:
+    - 200 OK: authentication succeeded, returns a JWT access token and sets an HttpOnly cookie.
+    - 401 Unauthorized: invalid credentials.
     """
     stmt = select(User).where(User.username == form_data.username)
     user = db.scalars(stmt).first()
 
-    # 🛡️ Zabezpieczenie przed User Enumeration:
-    # Weryfikacja hasła wykonywana jest tylko jeśli użytkownik istnieje, lecz komunikat
-    # o błędzie jest identyczny w obu przypadkach, aby atakujący nie poznał listy loginów.
+    # Prevent user enumeration by using the same error message for an unknown user
+    # and an incorrect password.
     if not user or not verify_password(form_data.password, user.hashed_password):
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Niepoprawny login lub hasło",
+            detail="Invalid username or password",
             headers={"WWW-Authenticate": "Bearer"},
         )
 
-    # Generujemy token JWT z nazwą użytkownika w claimie `sub` (Subject)
+    # Generate a JWT with the username in the `sub` (Subject) claim.
     access_token = create_access_token(data={"sub": user.username})
 
-    # 🛡️ Cyberbezpieczeństwo (Podejście B - Złoty Standard Produkcyjny):
-    # Ustawiamy token w ciasteczku z flagą HttpOnly.
-    # Zapobiega to kradzieży tożsamości przez ataki XSS (JavaScript nie ma dostępu do ciasteczka),
-    # a jednocześnie przeglądarka pamięta zalogowanego użytkownika po odświeżeniu strony (F5).
+    # Store the token in an HttpOnly cookie.
+    # JavaScript cannot access this cookie, which helps protect it from XSS attacks,
+    # while the browser preserves the session after a page refresh.
     response.set_cookie(
         key="access_token",
         value=access_token,
         httponly=True,
         samesite="lax",
-        secure=False,  # Na produkcji z HTTPS ustawić True
-        max_age=60 * 60 * 24  # 24 godziny
+        secure=False,  # Set to True in production with HTTPS.
+        max_age=60 * 60 * 24  # 24 hours.
     )
 
     return Token(access_token=access_token, token_type="bearer")
@@ -108,31 +104,29 @@ def login(
 @router.post(
     "/logout",
     status_code=status.HTTP_200_OK,
-    summary="Wylogowanie (unieważnienie ciasteczka HttpOnly)"
+    summary="Log out and invalidate the HttpOnly cookie"
 )
 def logout(response: Response):
-    """
-    Usuwa bezpieczne ciasteczko sesyjne access_token po stronie przeglądarki.
-    """
+    """Remove the access_token session cookie from the browser."""
     response.delete_cookie(
         key="access_token",
         httponly=True,
         samesite="lax"
     )
-    return {"message": "Pomyślnie wylogowano"}
+    return {"message": "Logged out successfully"}
 
 
 @router.get(
     "/me",
     response_model=UserResponse,
     status_code=status.HTTP_200_OK,
-    summary="Pobranie profilu zalogowanego użytkownika"
+    summary="Get the current user's profile"
 )
 def get_me(current_user: User = Depends(get_current_user)) -> User:
-    """
-    Zwraca tożsamość zalogowanego użytkownika na podstawie przesłanego tokenu JWT.
-    Kody HTTP:
-    - 200 OK: dane profilowe.
-    - 401 Unauthorized: brak ważnego tokena.
+    """Return the current user's identity from the supplied JWT.
+
+    HTTP responses:
+    - 200 OK: profile data.
+    - 401 Unauthorized: no valid token.
     """
     return current_user

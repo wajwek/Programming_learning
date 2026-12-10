@@ -1,50 +1,49 @@
 from collections import deque
 
-graf = {
+graph = {
     'A': ['B', 'C'],
     'B': ['D', 'E'],
     'C': ['F'],
     'D': [],
-    'E': ['F'],  # E łączy się z F
+    'E': ['F'],  # E connects to F
     'F': []
 }
 
-def bfs(graf, start):
-    # Set (zbiór) przechowujący odwiedzone węzły, żeby nie wejść w nieskończoną pętlę
-    odwiedzone = set()
-    # Inicjujemy kolejkę węzłem startowym
-    kolejka = deque([start])
-    # Oznaczamy start jako odwiedzony
-    odwiedzone.add(start)
+def bfs(graph, start):
+    # Keep visited nodes in a set to avoid infinite loops.
+    visited = set()
+    # Initialize the queue with the starting node.
+    queue = deque([start])
+    # Mark the starting node as visited.
+    visited.add(start)
 
-    print("Kolejność BFS:")
+    print("BFS order:")
 
-    while kolejka:  # Dopóki kolejka nie jest pusta
-        # Pobieramy pierwszy element z kolejki (First Out)
-        wezel = kolejka.popleft()
-        print(wezel, end=" ")
+    while queue:  # Continue while the queue is not empty.
+        node = queue.popleft()
+        print(node, end=" ")
 
-        # Sprawdzamy wszystkich sąsiadów aktualnego węzła
-        for sasiad in graf[wezel]:
-            if sasiad not in odwiedzone:
-                odwiedzone.add(sasiad)  # Zaznaczamy jako odwiedzony, by nie wrzucić go dwa razy
-                kolejka.append(sasiad)  # Dodajemy sąsiada na koniec kolejki (In)
+        # Check all neighbors of the current node.
+        for neighbor in graph[node]:
+            if neighbor not in visited:
+                visited.add(neighbor)
+                queue.append(neighbor)
 
-# Uruchomienie:
-bfs(graf, 'A')
-# Wynik zazwyczaj: A B C D E F
+# Run the traversal.
+bfs(graph, 'A')
+# Typical output: A B C D E F
 
 print()
-def bfs_2(arr, start):
+def bfs_second(arr, start):
     visited = set()
-    kolejka = deque([start])
+    queue = deque([start])
     visited.add(start)
-    while kolejka:
-        apex = kolejka.popleft()
-        for n in arr[apex]:
-            if n not in visited:
-                kolejka.append(n)
-                visited.add(n)
+    while queue:
+        node = queue.popleft()
+        for neighbor in arr[node]:
+            if neighbor not in visited:
+                queue.append(neighbor)
+                visited.add(neighbor)
 
-    print("Odwiedzone: ", visited)
-bfs_2(graf, 'A')
+    print("Visited: ", visited)
+bfs_second(graph, 'A')

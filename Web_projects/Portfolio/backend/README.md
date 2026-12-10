@@ -1,20 +1,20 @@
-# Serwer REST API (Laboratorium 03)
+# REST API Server (Lab 03)
 
-Edukacyjny backend REST API w oparciu o FastAPI, SQLAlchemy 2.0 i SQLite.
+Educational REST API backend built with FastAPI, SQLAlchemy 2.0, and SQLite.
 
-## Uruchomienie lokalne:
+## Local setup
 
-1. Przejdź do katalogu backendu:
+1. Change to the backend directory:
    ```bash
    cd backend
    ```
 
-2. Utwórz wirtualne środowisko Pythona:
+2. Create a Python virtual environment:
    ```bash
    python -m venv .venv
    ```
 
-3. Aktywuj środowisko:
+3. Activate the environment:
    * **Windows (PowerShell / CMD):**
      ```bash
      .venv\Scripts\activate
@@ -24,15 +24,15 @@ Edukacyjny backend REST API w oparciu o FastAPI, SQLAlchemy 2.0 i SQLite.
      source .venv/bin/activate
      ```
 
-4. Zainstaluj wymagane biblioteki:
+4. Install the required packages:
    ```bash
    pip install -r requirements.txt
    ```
 
-5. Uruchom serwer developerski:
+5. Start the development server:
    ```bash
    python run.py
    ```
 
-Serwer jest dostępny pod adresem: `http://127.0.0.1:8000`  
-Interaktywna dokumentacja Swagger UI: `http://127.0.0.1:8000/docs`
+The server is available at `http://127.0.0.1:8000`.
+Interactive Swagger UI documentation: `http://127.0.0.1:8000/docs`

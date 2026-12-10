@@ -1,11 +1,10 @@
-"""
-Zależności aplikacji FastAPI (Dependency Injection).
+"""FastAPI application dependencies.
 
-Cyberbezpieczeństwo:
-- Wstrzykiwanie zależności `get_current_user` wymusza uwierzytelnienie przed wykonaniem
-  kodu endpointu (zasada Fail-Closed).
-- W przypadku błędnego, sfałszowanego lub przeterminowanego tokena natychmiast zwracany jest
-  kod HTTP 401 Unauthorized z nagłówkiem `WWW-Authenticate: Bearer`.
+Security:
+- The `get_current_user` dependency requires authentication before endpoint code runs
+  according to the fail-closed principle.
+- Invalid, forged, or expired tokens immediately return HTTP 401 Unauthorized with
+  the `WWW-Authenticate: Bearer` header.
 """
 from typing import Generator
 import jwt
@@ -17,16 +16,16 @@ from app.database import SessionLocal
 from app.models.user import User
 from app.core.security import decode_access_token
 
-# Mechanizm: OAuth2PasswordBearer z auto_error=False pozwala na uwierzytelnienie
-# zarówno przez nagłówek 'Authorization: Bearer <token>' (Swagger / cURL),
-# jak i przez bezpieczne ciasteczko sesyjne 'HttpOnly' (przeglądarka internetowa po F5).
+# OAuth2PasswordBearer with auto_error=False accepts authentication through either
+# the 'Authorization: Bearer <token>' header (Swagger or cURL) or a secure
+# HttpOnly session cookie (the browser after a refresh).
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/api/auth/login", auto_error=False)
 
 
 def get_db() -> Generator[Session, None, None]:
-    """
-    Zarządza cyklem życia sesji bazy danych dla pojedynczego żądania HTTP.
-    Gwarantuje poprawne zamknięcie połączenia (db.close()) w bloku finally.
+    """Manage the database session lifecycle for one HTTP request.
+
+    The connection is always closed with ``db.close()`` in the ``finally`` block.
     """
     db = SessionLocal()
     try:
@@ -40,22 +39,21 @@ def get_current_user(
     token: str | None = Depends(oauth2_scheme),
     db: Session = Depends(get_db)
 ) -> User:
-    """
-    Ekstrahuje tożsamość użytkownika z nagłówka Authorization (Bearer) LUB ciasteczka HttpOnly.
-    
-    Cyberbezpieczeństwo (Podejście B - Złoty Standard):
-    - Jeśli żądanie pochodzi ze Swagger UI lub klienta CLI, token przekazywany jest w nagłówku.
-    - Jeśli żądanie pochodzi z przeglądarki, token przekazywany jest w bezpiecznym ciasteczku HttpOnly,
-      co chroni przed atakami XSS i zapobiega wylogowaniu po odświeżeniu strony (F5).
+    """Extract the user identity from the Authorization header or an HttpOnly cookie.
+
+    Security approach:
+    - Swagger UI and CLI clients send the token in the Authorization header.
+    - Browsers send the token in a secure HttpOnly cookie, which helps protect it from
+      XSS attacks and keeps the user logged in after a page refresh.
     """
     credentials_exception = HTTPException(
         status_code=status.HTTP_401_UNAUTHORIZED,
-        detail="Nieprawidłowy lub wygasły token autoryzacyjny",
+        detail="Invalid or expired authentication token",
         headers={"WWW-Authenticate": "Bearer"},
     )
 
-    # 1. Priorytet: nagłówek Authorization: Bearer <token>
-    # 2. Alternatywa: ciasteczko HttpOnly 'access_token'
+    # 1. Prefer the Authorization: Bearer <token> header.
+    # 2. Fall back to the HttpOnly 'access_token' cookie.
     actual_token = token or request.cookies.get("access_token")
     if not actual_token:
         raise credentials_exception
@@ -66,7 +64,7 @@ def get_current_user(
         if username is None:
             raise credentials_exception
     except (jwt.PyJWTError, jwt.ExpiredSignatureError):
-        # 🛡️ Ochrona przed fałszowaniem tokena (Tampering) oraz tokenami wygasłymi
+        # Reject forged or expired tokens.
         raise credentials_exception
 
     stmt = select(User).where(User.username == username)

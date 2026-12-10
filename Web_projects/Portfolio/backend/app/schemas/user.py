@@ -1,11 +1,10 @@
-"""
-Schematy Pydantic dla użytkowników (User).
+"""Pydantic schemas for users.
 
-Cyberbezpieczeństwo:
-- Walidacja danych wejściowych (Input Validation): narzucenie minimalnej długości hasła (8 znaków)
-  oraz loginu (3 znaki) eliminuje trywialne dane już na poziomie deserializacji.
-- Zapobieganie wyciekowi danych (CWE-200): `UserResponse` celowo NIE zawiera pola `hashed_password`.
-  Hasz hasła nigdy nie powinien opuszczać serwera bazy danych i pamięci backendu.
+Security:
+- Input validation requires a minimum password length of 8 characters and a minimum
+  username length of 3 characters.
+- To prevent data exposure (CWE-200), `UserResponse` intentionally excludes
+  `hashed_password`. Password hashes must never leave the backend.
 """
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -15,13 +14,13 @@ class UserCreate(BaseModel):
         ...,
         min_length=3,
         max_length=50,
-        description="Nazwa użytkownika (min. 3 znaki)"
+        description="Username (minimum 3 characters)"
     )
     password: str = Field(
         ...,
         min_length=8,
         max_length=100,
-        description="Hasło użytkownika (min. 8 znaków)"
+        description="User password (minimum 8 characters)"
     )
 
 

@@ -1,6 +1,4 @@
-"""
-Pakiet routerów FastAPI.
-"""
+"""FastAPI routers package."""
 from app.routers.auth import router as auth_router
 from app.routers.links import router as links_router
 

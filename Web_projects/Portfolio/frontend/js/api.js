@@ -1,5 +1,5 @@
 /**
- * Centralny klient HTTP API.
+ * Central HTTP API client.
  */
 
 const API_BASE = "http://127.0.0.1:8000/api";
@@ -114,7 +114,7 @@ export const authApi = {
     try {
       await request("/auth/logout", { method: "POST" });
     } catch {
-      // Stan lokalny sesji musi zostać wyczyszczony także przy braku API.
+      // Clear the local session even when the API is unavailable.
     }
     clearToken();
   },

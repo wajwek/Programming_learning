@@ -1,7 +1,7 @@
 // js/main.js
 /**
- * Główny punkt wejścia aplikacji (Laboratorium 02).
- * Odpowiada za import i inicjalizację poszczególnych modułów po załadowaniu drzewa DOM.
+ * Main application entry point (Lab 02).
+ * Imports and initializes the individual modules after the DOM tree loads.
  */
 
 import { initTheme } from "./theme.js";
@@ -11,22 +11,22 @@ import { initLinks } from "./links.js";
 import { initAuth } from "./auth.js";
 
 function app() {
-  console.log("Inicjalizacja aplikacji Lab 02...");
+  console.log("Initializing Lab 02 application...");
 
-  // 1. Inicjalizacja motywu (Dark / Light mode)
+  // 1. Initialize the theme (dark or light mode).
   initTheme();
 
-  // 2. Inicjalizacja kartki z kalendarza
+  // 2. Initialize the calendar card.
   initCalendar();
 
-  // 3. Inicjalizacja widgetu pogody (IMGW REST API)
+  // 3. Initialize the weather widget (IMGW REST API).
   initWeather("krakow");
 
-  // 4. Inicjalizacja rejestru linków (formularz, lista, zdarzenia)
+  // 4. Initialize the links registry (form, list, and events).
   initLinks();
   initAuth();
 }
 
-// Skrypty typu module domyślnie czekają na sparsowanie dokumentu HTML,
-// jednak dobra praktyka inżynierska dopuszcza bezpośrednie uruchomienie:
+// Module scripts wait for the HTML document to be parsed by default,
+// but direct execution is also valid here:
 app();

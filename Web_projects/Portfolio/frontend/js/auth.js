@@ -1,20 +1,20 @@
 /**
- * Moduł uwierzytelniania i obsługi sesji (auth.js).
- * Zgodny ze standardem i wzorcami z Wykładu 3 (ToDoWithBackend).
+ * Authentication and session management module (auth.js).
+ * Follows the patterns from Lecture 3 (ToDoWithBackend).
  * 
- * Zagadnienia inżynierskie i cyberbezpieczeństwo:
- * 1. Przechowywanie tokena w pamięci RAM (In-Memory Token Storage):
- *    - Token JWT trzymany jest wyłącznie w zmiennej modułu w pamięci operacyjnej (ochrona przed XSS).
- * 2. Automatyczne przywracanie sesji (HttpOnly Cookie):
- *    - Zapytania z credentials: "include" pozwalają na automatyczną weryfikację tożsamości po F5.
- * 3. Prosty kontrakt DOM paska nawigacji:
- *    - #loginBtn       - przycisk otwierający okno logowania
- *    - #userInfo       - kontener profilu użytkownika (widoczny po zalogowaniu)
- *    - #loggedUsername - element wyświetlający nazwę zalogowanego użytkownika
- *    - #logoutBtn      - przycisk wylogowania
- * 4. Subskrypcje zdarzeń tożsamości (Wzorzec z wykładu):
- *    - Moduł eksportuje onLoginSuccess oraz onLogoutSuccess, aby inne moduły (np. links.js)
- *      mogły reagować na zmianę tożsamości bez komplikowania pliku wejściowego main.js.
+ * Engineering and security topics:
+ * 1. In-memory token storage:
+ *    - The JWT is kept only in a module variable in memory to reduce XSS exposure.
+ * 2. Automatic session restoration with an HttpOnly cookie:
+ *    - credentials: "include" lets the browser verify the session after a refresh.
+ * 3. Simple navigation bar DOM contract:
+ *    - #loginBtn       - opens the login dialog
+ *    - #userInfo       - user profile container shown after login
+ *    - #loggedUsername - displays the logged-in username
+ *    - #logoutBtn      - logs the user out
+ * 4. Identity event subscriptions:
+ *    - The module exports onLoginSuccess and onLogoutSuccess so other modules, such as
+ *      links.js, can react to identity changes without complicating main.js.
  */
 
 import {
@@ -25,7 +25,7 @@ import {
   onApiRecovered
 } from "./api.js";
 
-// Rejestry słuchaczy zdarzeń uwierzytelniania (dokładnie jak w projekcie z wykładu)
+// Authentication event listener registries.
 let loginSuccessCallback = null;
 let logoutSuccessCallback = null;
 
@@ -38,7 +38,7 @@ export function onLogoutSuccess(callback) {
 }
 
 /**
- * Automatyczne wstrzyknięcie okna modalnego HTML5 <dialog>, jeśli brak w pliku HTML.
+ * Inject the HTML5 <dialog> modal when it is missing from the HTML file.
  */
 function ensureModalExists() {
   if (document.querySelector("#authDialog")) return;
@@ -76,7 +76,7 @@ function ensureModalExists() {
 }
 
 /**
- * Aktualizacja paska tożsamości użytkownika w nawigacji.
+ * Update the user identity bar in the navigation.
  */
 function updateSessionUI(user) {
   const loggedUsername = document.querySelector("#loggedUsername");
@@ -95,7 +95,7 @@ function updateSessionUI(user) {
 }
 
 /**
- * Wewnętrzna obsługa wylogowania użytkownika.
+ * Handle user logout internally.
  */
 async function handleLogout() {
   await authApi.logout();
@@ -107,7 +107,7 @@ async function handleLogout() {
 }
 
 /**
- * Wewnętrzne sprawdzenie aktywnej sesji HttpOnly po załadowaniu strony (F5).
+ * Check the active HttpOnly session after the page loads or refreshes.
  */
 async function checkSession() {
   try {
@@ -120,17 +120,17 @@ async function checkSession() {
       return;
     }
   } catch {
-    // Brak aktywnej sesji lub serwer wyłączony
+    // No active session or the server is unavailable.
   }
   updateSessionUI(null);
 }
 
 /**
- * Główna funkcja inicjalizująca moduł uwierzytelniania.
- * Wywoływana w main.js bezargumentowo: initAuth();
+ * Initialize the authentication module.
+ * Called without arguments from main.js: initAuth();
  */
 export function initAuth() {
-  // Gwarancja obecności modala w drzewie DOM
+  // Ensure the modal exists in the DOM.
   ensureModalExists();
 
   const authDialog = document.querySelector("#authDialog");
@@ -194,7 +194,7 @@ export function initAuth() {
     clearMessage();
   }
 
-  // Obsługa przycisków wewnątrz okna dialogowego
+  // Handle buttons inside the dialog.
   if (authCloseBtn) {
     authCloseBtn.addEventListener("click", closeDialog);
   }
@@ -203,7 +203,7 @@ export function initAuth() {
     authSwitchBtn.addEventListener("click", () => setMode(!isLoginMode));
   }
 
-  // Obsługa przycisków paska nawigacji (logowanie / wylogowanie)
+  // Handle navigation bar buttons for login and logout.
   document.addEventListener("click", (e) => {
     if (e.target.closest("#loginBtn")) {
       openDialog();
@@ -212,7 +212,7 @@ export function initAuth() {
     }
   });
 
-  // Obsługa wysłania formularza (Logowanie / Rejestracja)
+  // Handle form submission for login and registration.
   if (authForm) {
     authForm.addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -234,11 +234,11 @@ export function initAuth() {
 
       try {
         if (isLoginMode) {
-          // 1. Logowanie -> pobranie tokena JWT do pamięci API
+          // 1. Log in and store the JWT in the API client.
           const tokenData = await authApi.login(username, password);
           setToken(tokenData.access_token);
 
-          // 2. Pobranie danych profilu zalogowanego użytkownika
+          // 2. Fetch the logged-in user's profile.
           const user = await authApi.getMe();
           updateSessionUI(user);
           closeDialog();
@@ -247,7 +247,7 @@ export function initAuth() {
             loginSuccessCallback(user);
           }
         } else {
-          // Rejestracja nowego konta
+          // Register a new account.
           await authApi.register(username, password);
           showMessage("Konto zostało pomyślnie utworzone! Możesz się teraz zalogować.", "success");
           setMode(true);
@@ -260,7 +260,7 @@ export function initAuth() {
     });
   }
 
-  // Globalny nasłuch wygaśnięcia sesji (HTTP 401 z backendu)
+  // Handle global session expiration (HTTP 401 from the backend).
   onUnauthorized(() => {
     updateSessionUI(null);
     if (typeof logoutSuccessCallback === "function") {
@@ -279,6 +279,6 @@ export function initAuth() {
     if (apiStatus) apiStatus.textContent = "";
   });
 
-  // Weryfikacja aktywnej sesji HttpOnly po odświeżeniu witryny (F5)
+  // Verify the active HttpOnly session after a page refresh.
   checkSession();
 }

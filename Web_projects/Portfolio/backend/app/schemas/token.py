@@ -1,9 +1,8 @@
-"""
-Schematy Pydantic dla tokenów JWT.
+"""Pydantic schemas for JWT tokens.
 
-Cyberbezpieczeństwo (RFC 6750):
-- Typ tokenu `bearer` oznacza, że okaziciel (bearer) tokenu jest traktowany jako uwierzytelniony podmiot.
-- Token nie może być podatny na manipulacje, dlatego używamy kryptograficznego podpisu HMAC-SHA256.
+Security (RFC 6750):
+- The `bearer` token type means that the token holder is treated as an authenticated subject.
+- The token must resist tampering, so it uses an HMAC-SHA256 cryptographic signature.
 """
 from pydantic import BaseModel
 

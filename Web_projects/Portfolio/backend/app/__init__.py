@@ -1,3 +1,1 @@
-"""
-Pakiet aplikacji backendowej FastAPI.
-"""
+"""FastAPI backend application package."""

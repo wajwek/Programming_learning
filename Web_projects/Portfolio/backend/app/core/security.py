@@ -1,17 +1,14 @@
-"""
-Moduł kryptografii i bezpieczeństwa (Haszowanie haseł + JWT).
+"""Password hashing and JWT security helpers.
 
-Zagadnienia cyberbezpieczeństwa:
-1. Haszowanie haseł (bcrypt):
-   - W przeciwieństwie do szybkich funkcji MD5/SHA256, bcrypt jest funkcją powolną (CPU/memory-intensive)
-     z regulowanym kosztem (work factor).
-   - Automatycznie generuje unikalną sól (salt) dla każdego hasła, co całkowicie unieszkodliwia
-     ataki tablicami tęczowymi (rainbow tables).
-2. JSON Web Token (JWT):
-   - Bezstanowy (stateless) mechanizm autoryzacji: serwer nie musi trzymać stanu sesji w pamięci.
-   - Podpis cyfrowy HMAC-SHA256 gwarantuje integralność i autentyczność payloadu (ochrona przed tamperingiem).
-   - Ograniczony czas życia (claim `exp`) zmniejsza okno czasowe ataku przy kradzieży tokena (np. z XSS).
-   - WAŻNE: Payload JWT jest zakodowany Base64Url, a NIE szyfrowany – każdy może odczytać jego treść!
+Security topics covered:
+1. Password hashing with bcrypt:
+   - bcrypt is intentionally slow and has an adjustable work factor;
+   - it generates a unique salt for every password and limits rainbow-table attacks.
+2. JSON Web Tokens (JWT):
+   - JWT provides stateless authorization;
+   - HMAC-SHA256 protects payload integrity and authenticity;
+   - the `exp` claim limits the token lifetime;
+   - Base64Url encoding is not encryption, so anyone can read a JWT payload.
 """
 from datetime import datetime, timedelta, timezone
 import bcrypt
@@ -20,10 +17,7 @@ from app.core.config import SECRET_KEY, ALGORITHM, ACCESS_TOKEN_EXPIRE_MINUTES
 
 
 def hash_password(password: str) -> str:
-    """
-    Haszuje hasło tekstowe algorytmem bcrypt z solą.
-    Koszty obliczeniowe bcrypt spowalniają ataki brute-force.
-    """
+    """Hash a plaintext password with bcrypt and a unique salt."""
     pwd_bytes = password.encode("utf-8")
     salt = bcrypt.gensalt(rounds=12)
     hashed_bytes = bcrypt.hashpw(pwd_bytes, salt)
@@ -31,10 +25,7 @@ def hash_password(password: str) -> str:
 
 
 def verify_password(plain_password: str, hashed_password: str) -> bool:
-    """
-    Weryfikuje hasło w czasie stałym (constant-time comparison),
-    zapobiegając atakom czasowym (timing attacks).
-    """
+    """Verify a password using a constant-time comparison."""
     try:
         return bcrypt.checkpw(
             plain_password.encode("utf-8"),
@@ -45,9 +36,7 @@ def verify_password(plain_password: str, hashed_password: str) -> bool:
 
 
 def create_access_token(data: dict, expires_delta: timedelta | None = None) -> str:
-    """
-    Generuje token JWT z określonymi claimami oraz czasem wygaśnięcia (exp).
-    """
+    """Create a JWT with the supplied claims and an expiration time."""
     to_encode = data.copy()
     now = datetime.now(timezone.utc)
     if expires_delta:
@@ -55,15 +44,12 @@ def create_access_token(data: dict, expires_delta: timedelta | None = None) -> s
     else:
         expire = now + timedelta(minutes=ACCESS_TOKEN_EXPIRE_MINUTES)
     
-    # Claim `exp` jest weryfikowany przez PyJWT podczas dekodowania
+    # PyJWT validates the `exp` claim while decoding.
     to_encode.update({"exp": expire, "iat": now})
     encoded_jwt = jwt.encode(to_encode, SECRET_KEY, algorithm=ALGORITHM)
     return encoded_jwt
 
 
 def decode_access_token(token: str) -> dict:
-    """
-    Weryfikuje podpis kryptograficzny oraz ważność tokena JWT.
-    Rzuca wyjątki jwt.PyJWTError w przypadku unieważnienia lub naruszenia integralności.
-    """
+    """Verify the JWT signature and expiration time."""
     return jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])

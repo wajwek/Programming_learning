@@ -6,7 +6,7 @@ graph_edges = [
     (2, 3, 4)
 ]
 
-def n_list(arr):
+def build_adjacency_list(arr):
     tup = {}
     for edge in arr:
         tup.setdefault(edge[0], []).append([edge[1], edge[2]])
@@ -17,20 +17,20 @@ def edge_sorting(arr):
     return arr.sort(key=lambda x: x[2])
 
 def quicksort_edges(arr):
-    # Warunek kończący: pusta lista lub z jednym elementem jest już posortowana
+    # An empty list or a one-element list is already sorted.
     if len(arr) <= 1:
         return arr
 
-    # Wybieramy pivot (dla uproszczenia bierzemy środkowy element)
+    # Choose the middle element as the pivot.
     pivot = arr[len(arr) // 2]
-    pivot_waga = pivot[2]  # Interesuje nas waga na 3. miejscu (indeks 2)
+    pivot_weight = pivot[2]  # The edge weight is stored at index 2.
 
-    # Dzielimy listę na trzy mniejsze względem wagi pivota
-    left = [x for x in arr if x[2] < pivot_waga]
-    middle = [x for x in arr if x[2] == pivot_waga]
-    right = [x for x in arr if x[2] > pivot_waga]
+    # Split the list into three parts according to the pivot weight.
+    left = [x for x in arr if x[2] < pivot_weight]
+    middle = [x for x in arr if x[2] == pivot_weight]
+    right = [x for x in arr if x[2] > pivot_weight]
 
-    # Rekurencyjnie sortujemy lewą i prawą stronę, a potem sklejamy (+) w jedną listę
+    # Sort both sides recursively and combine the results.
     return quicksort_edges(left) + middle + quicksort_edges(right)
 
 def find(parent, x):

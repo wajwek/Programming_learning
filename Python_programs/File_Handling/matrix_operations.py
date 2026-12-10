@@ -65,6 +65,6 @@ def process_matrices(input_file, output_file):
         save_matrix("result.txt", sum_matrix, "Sum A+B")
         save_matrix("result.txt", product_matrix, "Product A*B")
 
-with open("result.txt", 'w') as plik:
-    plik.close()
+with open("result.txt", 'w') as file:
+    file.close()
 process_matrices('data.txt', 'result.txt')

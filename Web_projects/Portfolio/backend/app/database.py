@@ -1,26 +1,25 @@
-"""
-Konfiguracja bazy danych SQLite z wykorzystaniem SQLAlchemy 2.0.
+"""Configure the SQLite database with SQLAlchemy 2.0.
 
-Cyberbezpieczeństwo i architektura:
-- Zastosowanie ORM (Object-Relational Mapping) automatycznie parametryzuje zapytania SQL,
-  stanowiąc podstawową linię obrony przed wstrzykiwaniem kodu SQL (SQL Injection - CWE-89).
-- `check_same_thread: False` jest wymogiem SQLite w środowiskach wielowątkowych/asynchronicznych
-  takich jak FastAPI (gdzie jedno zapytanie HTTP może być obsługiwane w osobnym wątku puli).
+Security and architecture:
+- The ORM (Object-Relational Mapping) parameterizes SQL queries automatically,
+  providing a basic defense against SQL injection (CWE-89).
+- `check_same_thread: False` is required by SQLite in multithreaded or asynchronous
+  environments such as FastAPI, where an HTTP request may run in a separate pool thread.
 """
 from sqlalchemy import create_engine  # type: ignore[import-not-found]
 from sqlalchemy.orm import sessionmaker, DeclarativeBase
 from app.core.config import DATABASE_URL
 
-# Silnik bazy danych (Engine)
+# Database engine.
 engine = create_engine(
     DATABASE_URL,
     connect_args={"check_same_thread": False} if DATABASE_URL.startswith("sqlite") else {}
 )
 
-# Fabryka sesji bazodanowych
+# Database session factory.
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
 
-# Nowoczesna klasa bazowa modeli w SQLAlchemy 2.0 (DeclarativeBase)
+# Modern SQLAlchemy 2.0 model base class.
 class Base(DeclarativeBase):
     pass
