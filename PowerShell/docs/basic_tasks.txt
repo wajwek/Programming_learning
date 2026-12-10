@@ -1,0 +1,36 @@
+Task 1.
+Create a script that:
+(1) accepts a source-directory path and a destination-directory path as parameters. Use the included `data/basic/files` directory for testing;
+(2) checks whether the source directory exists and exits if it does not;
+(3) creates `Text` and `Logs` subdirectories in the destination directory if they do not exist;
+(4) finds `.txt` and `.log` files in the source directory:
+    - copies `.txt` files to `Text`,
+    - copies `.log` files to `Logs`,
+    - adds the `copy-` prefix to every copied file;
+(5) prints the number of copied files of each type.
+
+Task 2.
+Create a script that:
+(1) accepts a source-directory path as a parameter. Use the included `data/basic/files` directory for testing;
+(2) counts `.txt` and `.log` files in the directory and all its subdirectories;
+(3) generates a CSV file containing the found files and their properties:
+    name, full path, size in KB, creation time, last modification time, and attributes;
+(4) appends an entry with the current date, time, and file counts to `outputs/reports/file_inventory.log`.
+
+Task 3.
+Create a script that:
+(1) accepts a working-directory path as a parameter and creates the directory if it does not exist;
+(2) creates five non-empty text files in the selected directory;
+(3) generates a CSV report for those files containing their name, full path, size in KB, creation time, and modification time;
+(4) simulates timestomping by changing the creation and modification time of all five files to January 1, 2000, at 12:00;
+(5) sets the Hidden attribute on two selected files;
+(6) finds hidden files in the directory and saves a report with their names and attributes to a text file.
+
+---
+
+General implementation requirements:
+
+- Use formal `param(...)` blocks to pass paths and arguments to scripts.
+- Build file and directory paths in an operating-system-safe way.
+- Use PowerShell pipelines for searching, filtering, sorting, and exporting data. Avoid classic imperative loops when processing collections of objects.
+- Save exported CSV and text files as UTF-8.

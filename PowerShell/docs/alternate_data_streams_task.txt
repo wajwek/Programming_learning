@@ -1,0 +1,12 @@
+Create a script that accepts a file path as a parameter and:
+(1) checks and displays the file's alternate data streams (ADS);
+(2) adds three ADS streams to the selected file:
+    - `Zone.Identifier` with content indicating an Internet origin (`ZoneId=3`),
+    - `Investigation` with the content `Case 32/2026`,
+    - `Department` with the content `Security / SOC`;
+(3) displays the updated stream list and reads and prints the content of each stream.
+
+Implementation requirements:
+
+- Use PowerShell pipelines and the built-in NTFS file-system features.
+- Handle files that do not have any additional streams.

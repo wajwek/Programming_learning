@@ -1,0 +1,26 @@
+# Environment and local configuration files
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Dependencies and web-tool artifacts
+node_modules/
+dist/
+build/
+
+# Local exercise outputs and environment data
+/Bash/outputs/
+/Bash/local/
+/Bash/.aws/
+/Bash/.agents/
+/Bash/.codex/
+/PowerShell/outputs/
+
+# System and editor files
+*.Zone.Identifier
+*.swp
+.DS_Store

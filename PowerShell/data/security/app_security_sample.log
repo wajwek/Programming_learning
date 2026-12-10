@@ -1,0 +1,32 @@
+2026-11-25 08:01:12 [INFO] VPN authorization gateway started (version 4.2.1) on host [REDACTED_IP]
+2026-11-25 08:04:33 [INFO] Successful login for user [REDACTED_EMAIL] from [REDACTED_IP]
+2026-11-25 08:11:05 [INFO] Successful login for user [REDACTED_EMAIL] from [REDACTED_IP]
+2026-11-25 08:14:19 [WARN] LDAP server [REDACTED_IP] response timed out (retrying for [REDACTED_EMAIL])
+2026-11-25 08:15:02 [FAILED] Failed SSH login for account [REDACTED_EMAIL] from [REDACTED_IP] (invalid password)
+2026-11-25 08:15:05 [FAILED] Failed SSH login for account [REDACTED_EMAIL] from [REDACTED_IP] (invalid password)
+2026-11-25 08:15:08 [FAILED] Failed SSH login for account [REDACTED_EMAIL] from [REDACTED_IP] (account locked)
+2026-11-25 08:15:11 [FAILED] Failed SSH login for account [REDACTED_EMAIL] from [REDACTED_IP] (invalid password)
+2026-11-25 08:15:14 [UNAUTHORIZED] API request /api/v1/users rejected from [REDACTED_IP] to server [REDACTED_IP] (missing JWT token)
+2026-11-25 08:22:40 [INFO] VPN session refreshed for [REDACTED_EMAIL] (assigned address: [REDACTED_IP], source: [REDACTED_IP])
+2026-11-25 08:30:00 [INFO] Certificate synchronization from [REDACTED_IP] completed successfully (contact: [REDACTED_EMAIL])
+2026-11-25 08:41:17 [ERROR] Session write error in Redis database [REDACTED_IP] for account [REDACTED_EMAIL] (code ECONNRESET)
+2026-11-25 08:45:51 [INFO] Successful login for user [REDACTED_EMAIL] from [REDACTED_IP]
+2026-11-25 09:02:10 [FAILED] Failed RDP authentication for user [REDACTED_EMAIL] from [REDACTED_IP]
+2026-11-25 09:02:14 [FAILED] Failed RDP authentication for user [REDACTED_EMAIL] from [REDACTED_IP]
+2026-11-25 09:02:19 [FAILED] Failed RDP authentication for user [REDACTED_EMAIL] from [REDACTED_IP]
+2026-11-25 09:03:01 [UNAUTHORIZED] Port scan blocked from [REDACTED_IP] toward host [REDACTED_IP] (alert sent to [REDACTED_EMAIL])
+2026-11-25 09:15:44 [INFO] Audit report downloaded by [REDACTED_EMAIL] from computer [REDACTED_IP]
+2026-11-25 09:28:12 [WARN] High TLS connection-pool load on gateway [REDACTED_IP] (active sessions: 142)
+2026-11-25 09:33:09 [ERROR] CRL checker failed while validating the certificate for [REDACTED_EMAIL] (server [REDACTED_IP])
+2026-11-25 09:49:21 [INFO] User [REDACTED_EMAIL] logged out from [REDACTED_IP]
+2026-11-25 10:05:11 [FAILED] Failed WebSSO login for account [REDACTED_EMAIL] from [REDACTED_IP] (invalid MFA code)
+2026-11-25 10:05:16 [FAILED] Failed WebSSO login for account [REDACTED_EMAIL] from [REDACTED_IP] (invalid password)
+2026-11-25 10:05:22 [UNAUTHORIZED] Header injection attempt detected from [REDACTED_IP] on endpoint [REDACTED_IP] (reported to [REDACTED_EMAIL])
+2026-11-25 10:18:30 [INFO] Successful login for user [REDACTED_EMAIL] from [REDACTED_IP]
+2026-11-25 10:42:05 [ERROR] Could not open the helper key file for the notification service ([REDACTED_EMAIL], host [REDACTED_IP])
+2026-11-25 11:00:00 [INFO] Incremental firewall configuration backup completed on [REDACTED_IP] (operator: [REDACTED_EMAIL])
+2026-11-25 11:14:37 [FAILED] Invalid API token for integration [REDACTED_EMAIL] from [REDACTED_IP]
+2026-11-25 11:20:55 [UNAUTHORIZED] Access attempt to /admin/config by [REDACTED_EMAIL] from [REDACTED_IP] to [REDACTED_IP]
+2026-11-25 11:35:19 [INFO] Successful login for user [REDACTED_EMAIL] from [REDACTED_IP]
+2026-11-25 11:50:03 [ERROR] IPsec tunnel interrupted between [REDACTED_IP] and the remote branch [REDACTED_IP] (contact: [REDACTED_EMAIL])
+2026-11-25 12:04:48 [INFO] System log rotation completed on host [REDACTED_IP]
