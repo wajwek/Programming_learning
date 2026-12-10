@@ -1,31 +1,44 @@
-# Programming Learning & Practice Repository
+# Programming Learning
 
-Welcome to my personal programming repository! This workspace serves as a centralized hub for my ongoing journey of learning software development, mastering various programming languages, and sharpening my problem-solving skills through algorithms and practical coding exercises.
+Personal archive of programming exercises, laboratory work, and small projects.
 
-## About the Repository
+## Repository layout
 
-As a dedicated developer and lifelong learner, I created this repository to document my growth, test new concepts, and build a solid foundation in computer science and software engineering. Whether I am exploring core programming paradigms, implementing classic data structures, or experimenting with different coding techniques, this is where my practical work lives.
+- [`Bash/`](Bash/) - shell scripting exercises and text-processing tasks;
+- [`PowerShell/`](PowerShell/) - Windows administration, event-log analysis, and PowerShell exercises;
+- [`Python_programs/`](Python_programs/) - Python basics, algorithms, data structures, and file handling;
+- [`C_programs/`](C_programs/) - C fundamentals, operating-system exercises, and networking;
+- [`Cpp_programs/`](Cpp_programs/) - C++ basics, object-oriented programming, memory, and concurrency;
+- [`Web_projects/`](Web_projects/) - websites and web applications.
 
-The codebase reflects a multi-language approach to learning. While it features **Python** (alongside a robust development environment equipped with various utility libraries), it also heavily emphasizes systems and lower-level programming with **C++** and **C**. This diversity allows me to understand memory management, performance optimization, and different programming styles from the ground up.
+## Bash
 
-## What You Will Find Inside
+The Bash archive is split into:
 
-- **Algorithmic Challenges & Logic**: Solutions and implementations designed to improve problem-solving capabilities and deepen my understanding of computer science fundamentals across different languages.
-- **Multi-Language Practice**: Scripts, snippets, and small programs written in Python, C++, and C to explore their unique syntax, features, and paradigms.
-- **Interactive Notebooks & Projects**: Selected files demonstrating practical applications of programming concepts and experimentation.
-- **General Programming Practice**: Utility scripts, automation tasks, and small-scale applications built to solve everyday problems and test new technical ideas.
+- `scripts/` - executable Bash scripts with descriptive names;
+- `data/` - input files used by the exercises;
+- `docs/` - exercise descriptions.
 
-## Web Projects
+Generated reports and local system snapshots are not part of the archive. They are written to `Bash/outputs/` when needed and ignored by Git.
 
-[Portfolio](Web_projects/Portfolio/) is a personal website built with HTML, CSS and JavaScript, with a FastAPI backend using SQLAlchemy and SQLite. It includes a theme switcher, calendar, weather widget, user registration and login, and a private link collection.
+## PowerShell
 
-- `frontend/` contains the website and additional lecture examples (`NaWyklad*`).
-- `backend/` contains the REST API, dependencies and [backend setup instructions](Web_projects/Portfolio/backend/README.md).
-- Lab specifications, HTTP traffic captures, Python caches and the local database are omitted. The backend creates a new database on startup; existing accounts and saved links are not included.
+The PowerShell archive is split into:
 
-### Run the portfolio locally
+- `scripts/basic/` - file operations, inventories, hidden files, and alternate data streams;
+- `scripts/advanced/` - process, environment, event-log, system-health, and authentication analysis;
+- `data/` - safe sample input files;
+- `docs/` - basic, advanced, and alternate-data-stream exercise descriptions.
 
-From the repository root, set up and start the backend:
+Generated reports are written to `PowerShell/outputs/` and ignored by Git. Some advanced scripts require Windows and appropriate permissions, especially scripts that read the `Security` event log or inspect NTFS alternate data streams.
+
+## Portfolio project
+
+[`Web_projects/Portfolio/`](Web_projects/Portfolio/) contains a small website with an HTML, CSS, and JavaScript frontend and a FastAPI backend using SQLAlchemy and SQLite.
+
+### Run the backend
+
+From the repository root:
 
 ```bash
 cd Web_projects/Portfolio/backend
@@ -36,16 +49,10 @@ python -m pip install -r requirements.txt
 python run.py
 ```
 
-In a second terminal, from the repository root, serve the frontend:
+In a second terminal, serve the frontend:
 
 ```bash
 python -m http.server 5500 --bind 127.0.0.1 --directory Web_projects/Portfolio/frontend
 ```
 
-Open <http://127.0.0.1:5500>. The frontend connects to the API at `http://127.0.0.1:8000/api`; API documentation is available at <http://127.0.0.1:8000/docs>.
-
-## Purpose and Goals
-
-The primary objective of this repository is twofold: to serve as a practical sandbox for daily coding experimentation and to act as a historical archive of my progress. Every script, function, and file represents a step forward in understanding how software works under the hood and how to write better, more efficient code.
-
-Thank you for stopping by and exploring my codebase! Feel free to look around, check out the implementations, or draw inspiration for your own learning journey.
+Open <http://127.0.0.1:5500>. The API runs at <http://127.0.0.1:8000>, with interactive documentation at <http://127.0.0.1:8000/docs>.

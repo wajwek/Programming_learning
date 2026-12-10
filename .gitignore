@@ -12,12 +12,7 @@ node_modules/
 dist/
 build/
 
-# Local exercise outputs and environment data
-/Bash/outputs/
-/Bash/local/
-/Bash/.aws/
-/Bash/.agents/
-/Bash/.codex/
+# Local PowerShell reports and system snapshots
 /PowerShell/outputs/
 
 # System and editor files
