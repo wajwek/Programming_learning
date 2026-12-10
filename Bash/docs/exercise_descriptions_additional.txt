@@ -1,0 +1,11 @@
+Task 5.
+Write a script that splits data/pan_tadeusz.txt into 12 files containing the 12 books of the poem.
+
+Task 6.
+Write a script that generates outputs/system_metrics.csv with a header and system metrics in these columns:
+- TIMESTAMP - time in the format: date "+%a %Y-%m-%d %H:%M:%S"
+- CPU_LOAD  - average load over the last minute (1-minute load average)
+- MEM_USED  - amount of used RAM in MB
+- MEM_FREE  - amount of free RAM in MB
+- USERS     - space-separated list of unique users currently logged in
+- TOP_PROC  - five processes using the most CPU, flattened or quoted so the CSV row remains valid

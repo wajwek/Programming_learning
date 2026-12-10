@@ -1,0 +1,37 @@
+Task 1.
+Write a script that:
+a) creates a directory named Zad1 in the home directory and creates these files inside it:
+	- plik1
+	- etc.txt
+	- abc.txt
+b) writes the sentence "Adam Mickiewicz was a great poet." to abc.txt.
+c) changes the permissions of plik1 to 640 (octal notation).
+d) writes a list of all files and directories in /etc to etc.txt.
+e) copies abc.txt to the home directory as zad1.txt.
+f) removes plik1.
+
+Task 2.
+Write a script that processes data/pan_tadeusz.txt:
+a) prints the number of lines and words in the file.
+b) counts the different forms of the word "Litwa" (Litwo, Litwa, Litwie, Litwę...).
+c) prints the 20 most common words beginning with a capital letter, together with their counts.
+d) prints numbered lines containing a form of "Ojczyzna" and converts the word or the whole line to uppercase.
+
+Task 3.
+Write a script that reads data/sample_access.log, which contains entries in this format:
+Sep 17 03:45:41 host1.local: alice 192.168.97.181
+and:
+a) prints each entry in this format:
+timestamp: <timestamp>, host: <machine>, user: <user>, ip_address: <ip>;
+b) counts how many times each user appears in the file and sorts the results from most to least frequent.
+
+Task 4.
+Write an audit script that accepts two arguments: <input_directory> and <report_file>:
+a) validates the invocation by checking that exactly two arguments were provided and that the directory exists.
+b) recursively finds all files other than files with the .sh extension.
+c) checks whether the found files have an execute bit set.
+d) removes the execute bit from files that have it.
+e) generates a CSV report with this header:
+filename,size_kB,had_x
+The had_x column contains YES or NO, depending on whether the file originally had an execute bit.
+f) prints a summary with the number of checked files and the number of files whose execute bit was removed.
